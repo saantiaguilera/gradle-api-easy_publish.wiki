@@ -95,8 +95,8 @@ If a module has declared X values, they will be used instead of the globals! You
 
 We have the following tasks available for us:
 - publishModule -> Will run publishModule on all submodules
-- <module>:publishModule -> Will publish the release variant of the module to bintray
-- <module>:publishModule<Flavor><BuildType> -> Will publish the <flavor> <buildtype> variant of the module to bintray
+- \<module>:publishModule -> Will publish the release variant of the module to bintray
+- \<module>:publishModule\<Flavor>\<BuildType> -> Will publish the \<flavor> \<buildtype> variant of the module to bintray
 
 eg: `./gradlew module_a:publishModuleFreeDebug module_b:publishModulePaidRelease module_c:publishModule` 
 
