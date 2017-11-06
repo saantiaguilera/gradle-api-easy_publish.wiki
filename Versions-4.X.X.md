@@ -34,7 +34,7 @@ You should define the group/name/version for each module on the project properti
 _The name is optional, it will be by default the module directory name_
 
 For example, if they all have the same group and version, and we wish to use as artifactId our module directory name (the default):
-```
+```gradle
 // In the root build.gradle
 allprojects {
   group = 'com.my.projects.group'
@@ -42,8 +42,9 @@ allprojects {
 }
 ```
 
+
 If we want each module to have its own, we simply set it in their build.gradle:
-```
+```gradle
 // In one of the modules build.gradle
 group = 'com.my.module.group'
 name = "artifactId"
@@ -65,11 +66,11 @@ publishGlobalConfigurations {
     licenseUrl = 'sourceforge_url'
     licenseName = 'sourceforge_name'
 
-    ...
+    ..
 }
+```
 
 You can see all the configurable properties [here](https://github.com/saantiaguilera/gradle-api-easy_publish/blob/master/core/src/main/groovy/com/saantiaguilera/gradle/publish/helper/extension/PublishGlobalConfigurations.groovy)
-```
 
 #### Bintray Local configuration
 
@@ -87,7 +88,7 @@ publishConfigurations {
     licenseUrl = "http://www.opensource.org/licenses/MIT"
     licenseName = "The MIT License"
 
-    ...
+    ..
 }
 ```
 You can see all the configurable properties [here](https://github.com/saantiaguilera/gradle-api-easy_publish/blob/master/core/src/main/groovy/com/saantiaguilera/gradle/publish/helper/extension/PublishConfigurations.groovy)
