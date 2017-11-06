@@ -21,19 +21,19 @@ buildscript {
 
 This plugin detects automatically a publishable module based on:
 
-* It has `apply plugin: 'java|groovy|something_that_applies_JavaPlugin_inside'` -> JAR module
-* It has `apply plugin: 'com.android.library` -> AAR module
+* It has `apply plugin: 'java|groovy|X_of_java'` -> JAR module
+* It has `apply plugin: 'com.android.library` -> AAR module, supports kotlin!
 * It has something else -> Non publishable module
 
-You have global configurations and module specific ones. You can define both, but always a module specific will take preference over the global ones.
+You have global configurations and module specific ones. You can define both, but always a module specific will take preference over the global one.
 
 #### Defining group/artifactId/version
 
-You should define the group/version/name for each module on the project properties. Of course, you can take advantage of the gradle DSL and if they are all the same, do it once.
+You should define the group/name/version for each module on the project properties. Of course, you can take advantage of the gradle DSL and if they are all the same, do it once.
 
-_Note that the name is optional, as it will be by default the module directory name_
+_The name is optional, it will be by default the module directory name_
 
-For example, if they all have the same group and version, and we wish to use as artifactId our module directory name (default):
+For example, if they all have the same group and version, and we wish to use as artifactId our module directory name (the default):
 ```
 // In the root build.gradle
 allprojects {
@@ -42,12 +42,12 @@ allprojects {
 }
 ```
 
-If we want a each module to have its own, we simply do it for each of them:
+If we want each module to have its own, we simply set it in their build.gradle:
 ```
 // In one of the modules build.gradle
 group = 'com.my.module.group'
-version = "1.0.0"
 name = "artifactId"
+version = "1.0.0"
 ```
 
 #### Bintray Global Configurations
@@ -55,18 +55,20 @@ name = "artifactId"
 You can define a global configuration in the root `build.gradle` like:
 ```gradle
 publishGlobalConfigurations {
-    bintrayRepository = 'maven'               // defaults to "maven"if not found
+    bintrayRepository = 'maven'
 
-    githubUrl = "http://github.com/user/repo" // Github url
+    githubUrl = "http://github.com/user/repo"
 
-    bintrayApiKey = System.getenv('apikey')   // Api key of bintray
-    bintrayUser = System.getenv('user')       // User of bintray
+    bintrayUser = System.getenv('MY_BINTRAY_USER')
+    bintrayApiKey = System.getenv('MY_BINTRAY_API_KEY')
 
-    licenseUrl = 'sourceforge_url'            // License url to find it
-    licenseName = 'sourceforge_name'          // License full name
+    licenseUrl = 'sourceforge_url'
+    licenseName = 'sourceforge_name'
 
-    // And more. Please see PublishGlobalConfigurations.groovy class to see all the available properties
+    ...
 }
+
+You can see all the configurable properties [here](https://github.com/saantiaguilera/gradle-api-easy_publish/blob/master/core/src/main/groovy/com/saantiaguilera/gradle/publish/helper/extension/PublishGlobalConfigurations.groovy)
 ```
 
 #### Bintray Local configuration
@@ -79,22 +81,23 @@ publishConfigurations {
 
     githubUrl = "https://github.com/saantiaguilera/android-api-SecureKeys"
 
-    bintrayUser = System.getenv('BINTRAY_USER')
-    bintrayApiKey = System.getenv('BINTRAY_APIKEY')
+    bintrayUser = System.getenv('MY_BINTRAY_USER')
+    bintrayApiKey = System.getenv('MY_BINTRAY_API_KEY')
 
     licenseUrl = "http://www.opensource.org/licenses/MIT"
     licenseName = "The MIT License"
 
-    // And more. Please see PublishConfigurations.groovy class to see all the available properties
+    ...
 }
 ```
+You can see all the configurable properties [here](https://github.com/saantiaguilera/gradle-api-easy_publish/blob/master/core/src/main/groovy/com/saantiaguilera/gradle/publish/helper/extension/PublishConfigurations.groovy)
 
-If a module has declared X values, they will be used instead of the globals! You can play with both of them, using some in the global configurations and others more specific in each module.
+If a module defines values in its `publishConfigurations`, those values will override the ones setted in the `globalPublishConfigurations`.
 
 ### Run!
 
 We have the following tasks available for us:
-- publishModule -> Will run publishModule on all submodules
+- publishModule -> Will run `publishModule` on all submodules (submodule:publishModule)
 - \<module>:publishModule -> Will publish the release variant of the module to bintray
 - \<module>:publishModule\<Flavor>\<BuildType> -> Will publish the \<flavor> \<buildtype> variant of the module to bintray
 
@@ -102,8 +105,8 @@ eg: `./gradlew module_a:publishModuleFreeDebug module_b:publishModulePaidRelease
 
 ### Notes
 
-- Even this plugin publishes with itself! Dog-fooding at its finest
-- If a local dependency is found in another module (`compile project(':other_module')'`) it will be resolved as `groupId:moduleName:version`
+- Even this plugin publishes with itself! Dog-fooding at its finest 😝 
+- If a local dependency is found in a module (`compile project(':other_module')'`) it will be resolved as how that module would be released (its `groupId:artifactId:version`)
 
 ### Contributing
 
